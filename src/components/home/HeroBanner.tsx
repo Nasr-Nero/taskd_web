@@ -21,9 +21,9 @@ export function HeroBanner() {
         </h1>
         <p className="mt-4 text-xl md:text-[22px]">Soyez moins acculés par vos tâches !</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button href={ROUTES.delegate} size="sm" className="w-[192px]">Déléguer une tâche</Button>
+          <Button href="/connexion" size="sm" className="w-[192px]">Déléguer une tâche</Button>
           <Button
-            href={ROUTES.searchTask}
+            href="/connexion"
             variant="outline"
             size="sm"
             className="w-[192px] border-white bg-transparent text-white hover:bg-white/10"

@@ -7,7 +7,7 @@ export function ChallengeBand() {
       <h2 className="max-w-[480px] text-2xl font-bold leading-snug text-ink">
         Relevez les défis et surpassez-vous en compétences
       </h2>
-      <Button href={ROUTES.searchTask} size="sm" className="w-full max-w-[387px] shadow-lg shadow-primary/30">
+      <Button href="/connexion" size="sm" className="w-full max-w-[387px] shadow-lg shadow-primary/30">
         Trouver une tâche
       </Button>
     </section>

@@ -12,7 +12,7 @@ export function CtaBanner() {
         <h2 className="text-3xl font-bold leading-[1.2] md:text-[44px]">
           Donnez des tâches et gagnez en temps et en productivité
         </h2>
-        <Button href={ROUTES.delegate} size="sm" className="mt-8 w-full max-w-[387px]">Déléguer une tâche</Button>
+        <Button href="/connexion" size="sm" className="mt-8 w-full max-w-[387px]">Déléguer une tâche</Button>
       </div>
     </section>
   );
