@@ -1,0 +1,9 @@
+/* Tokens de référence (miroir de tailwind.config.ts) */
+:root {
+  --color-primary: #0091e3;
+  --color-primary-dark: #1e5b7f;
+  --color-navy: #01112b;
+  --color-surface: #fafafa;
+  --color-success: #5bb85d;
+  --color-danger: #e5483b;
+}
