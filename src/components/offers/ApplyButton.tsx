@@ -10,7 +10,6 @@ type Props = { offerId: string; initialRate: number; className?: string };
 
 export function ApplyButton({ offerId, initialRate, className }: Props) {
   const [open, setOpen] = useState(false);
-  const [applicantName, setApplicantName] = useState('');
   const [proposedRate, setProposedRate] = useState(String(initialRate));
   const [pending, setPending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -21,7 +20,7 @@ export function ApplyButton({ offerId, initialRate, className }: Props) {
     setPending(true);
     setError('');
     try {
-      await createApplication(offerId, applicantName, Number(proposedRate));
+      await createApplication(offerId, Number(proposedRate));
       setSubmitted(true);
       setOpen(false);
     } catch (applicationError) {
@@ -41,13 +40,6 @@ export function ApplyButton({ offerId, initialRate, className }: Props) {
         <Button className={className} onClick={() => setOpen(true)}>Postuler</Button>
       ) : (
         <form onSubmit={submit} className="w-full space-y-3 rounded-lg border border-line p-4">
-          <Input
-            label="Votre nom"
-            autoComplete="name"
-            required
-            value={applicantName}
-            onChange={(event) => setApplicantName(event.target.value)}
-          />
           <Input
             label="Tarif proposé (XOF)"
             type="number"

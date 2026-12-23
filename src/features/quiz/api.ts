@@ -1,5 +1,18 @@
+import { api } from '@/lib/api-client';
 import { quizMock } from '@/lib/mock-data';
 import type { Quiz } from '@/types';
+
+export interface CreateQuizPayload {
+  title: string;
+  questions: Array<{
+    id: string;
+    prompt: string;
+    options: Array<{ id: string; label: string; correct: boolean }>;
+  }>;
+}
+
+export const createQuiz = (taskId: string | number, payload: CreateQuizPayload) =>
+  api.post(`/tasks/${taskId}/quiz`, payload);
 
 export async function fetchQuiz(_id: string): Promise<Quiz> {
   return quizMock;

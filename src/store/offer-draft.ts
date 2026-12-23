@@ -4,6 +4,7 @@ import type { Currency } from '@/types';
 
 interface OfferDraft {
   name: string;
+  city: string;
   currency: Currency;
   min: number;
   max: number;
@@ -11,7 +12,7 @@ interface OfferDraft {
   reset: () => void;
 }
 
-const initial = { name: '', currency: 'XOF' as Currency, min: 30000, max: 60000 };
+const initial = { name: '', city: '', currency: 'XOF' as Currency, min: 30000, max: 60000 };
 
 export const useOfferDraft = create<OfferDraft>()(
   persist(

@@ -12,11 +12,11 @@ import { useOfferDraft } from '@/store/offer-draft';
 
 export default function NewOfferPage() {
   const router = useRouter();
-  const { name, currency, min, max, set } = useOfferDraft();
+  const { name, city, currency, min, max, set } = useOfferDraft();
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const submit = () => {
-    const r = offerSchema.safeParse({ name, currency, min, max });
+    const r = offerSchema.safeParse({ name, city, currency, min, max });
     if (!r.success) return setErrors(Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message])));
     router.push(ROUTES.newTask.info);
   };
@@ -30,6 +30,7 @@ export default function NewOfferPage() {
       <div className="mt-16 grid items-center gap-10 md:grid-cols-2">
         <div className="mx-auto w-full max-w-[550px] space-y-8">
           <Input label="Nom de l’offre" value={name} error={errors.name} onChange={(e) => set({ name: e.target.value })} />
+          <Input label="Ville" value={city} error={errors.city} onChange={(e) => set({ city: e.target.value })} />
           <BudgetRange stacked label="Budget général" currency={currency} min={min} max={max} error={errors.max}
             onChange={(v) => set(v)} />
           <Button className="ml-auto flex w-[260px]" onClick={submit}>Ajouter une tâche</Button>

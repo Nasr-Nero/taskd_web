@@ -14,15 +14,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 export async function createApplication(
   offerId: string,
-  applicantName: string,
   proposedRate: number,
 ): Promise<Application> {
   const numericOfferId = Number(offerId);
   if (!Number.isSafeInteger(numericOfferId) || numericOfferId <= 0) {
     throw new ApiError(400, 'Identifiant d’offre invalide.');
-  }
-  if (!applicantName.trim()) {
-    throw new ApiError(400, 'Veuillez saisir votre nom.');
   }
   if (!Number.isSafeInteger(proposedRate) || proposedRate <= 0) {
     throw new ApiError(400, 'Votre tarif doit être un nombre entier positif.');
@@ -30,7 +26,6 @@ export async function createApplication(
 
   const response: unknown = await api.post('/applications', {
     offerId: numericOfferId,
-    applicantName: applicantName.trim(),
     proposedRate,
   });
 

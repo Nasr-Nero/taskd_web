@@ -1,27 +1,39 @@
 # TaskD – Frontend (Next.js 14, App Router)
 
 ## Démarrer
+
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
 ## Configuration de l’API
 
-Copiez `.env.example` vers `.env.local` et configurez `NEXT_PUBLIC_API_URL` avec l’URL complète de l’API, préfixe `/api/v1` inclus. Cette variable doit être définie au moment du build et sur l’environnement d’hébergement.
+`NEXT_PUBLIC_API_URL` doit contenir l’URL complète de l’API, préfixe `/api/v1` inclus
+(`http://localhost:4000/api/v1` en local). Elle est figée au moment du build : sur
+l’hébergement, elle doit être fournie comme variable de build.
 
-Le frontend consomme `GET /offers`, qui doit renvoyer `{ "data": [{ "id": 1, "title": "...", "city": "...", "budget": 5000, "status": "OPEN" }] }`.
+## Intégration backend
 
-Les candidatures peuvent être envoyées par `POST /applications` avec `{ "offerId": 1, "applicantName": "...", "proposedRate": 5000 }`. Le frontend attend l’objet créé dans `data` de la réponse. Le backend actuel garde ces candidatures en mémoire : elles sont perdues au redémarrage.
+- **Auth** : `POST /auth/login`, `POST /auth/register`, `POST /auth/logout`, `GET /auth/me`.
+  Le backend pose lui-même le cookie `HttpOnly` `taskd_session` ; le frontend ne
+  l’écrit jamais. Le middleware lit le JWT pour déduire le rôle.
+  Correspondance des rôles : backend `CLIENT` → espace `delegueur`,
+  backend `PROVIDER` → espace `collaborateur`.
+- **Offres** : `GET /offers`, `POST /offers` (`title`, `city`, `budget`).
+- **Tâches** : `GET /offers/:offerId/tasks`, `POST /offers/:offerId/tasks`.
+- **Quiz** : `POST /tasks/:taskId/quiz`, `GET /tasks/:taskId/quiz`.
+- **Fichiers** : `POST /uploads` (multipart `file`, réponse `{ data: { id, name, size, url } }`).
+- **Candidatures** : `POST /applications` (`offerId`, `proposedRate` uniquement ;
+  l’identité du postulant vient de la session), `GET /applications`.
+- Le parcours « créer une offre → tâche → quiz » est branché sur ces routes et
+  redirige vers le détail de l’offre créée.
 
-La création d’offres (`POST /offers`) est limitée aux champs `title`, `city` et `budget`. Le frontend ne soumet pas encore le parcours complet offre/tâches/quiz, car le backend n’a pas de routes de tâches. Il n’existe pas non plus de route backend `/uploads`; l’ajout de pièces jointes échouera tant qu’un endpoint de stockage n’est pas livré.
+## Reste en données de démonstration
 
-## Limites d’intégration
-
-- Les routes de connexion/inscription, création de tâches, quiz et profils détaillés doivent encore être fournies par le backend. Les candidatures n’ont pas encore de stockage persistant ni d’association sécurisée à un utilisateur connecté.
-- Les contrôleurs offres et candidatures doivent attendre les méthodes asynchrones avant de placer les résultats dans `data`; sinon une promesse risque d’être sérialisée à la place du tableau ou de l’objet attendu.
-- Les offres « Mes offres » ne sont pas filtrées par utilisateur et le backend ne fournit pas les compétences attendues pour filtrer les résultats.
-- L’API doit autoriser l’origine du frontend en CORS avec les credentials si le navigateur contacte un domaine distinct.
-- Les fichiers, authentification, création de tâches et quiz restent à intégrer quand leurs endpoints seront disponibles.
-
-Pour les autres écrans, des données de démonstration subsistent dans `src/lib/mock-data.ts`.
+- `features/quiz/api.ts#fetchQuiz` et `features/applicants/api.ts` utilisent encore
+  `lib/mock-data.ts` (le backend ne fournit pas encore `GET /quizzes/:id` ni les
+  profils complets des postulants).
+- `PUT /profile/cv` n’existe pas côté backend : l’écran « Créer votre CV » n’est
+  pas encore branché.

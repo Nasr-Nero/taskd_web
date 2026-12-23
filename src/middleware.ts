@@ -1,18 +1,27 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { SESSION_COOKIE } from '@/lib/constants';
 
+function roleFromToken(token: string | undefined): string | null {
+  if (!token) return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  try {
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+    const payload = JSON.parse(atob(padded)) as { role?: string; exp?: number };
+    if (typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now()) return null;
+    if (payload.role === 'CLIENT') return 'delegueur';
+    if (payload.role === 'PROVIDER') return 'collaborateur';
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const raw = req.cookies.get(SESSION_COOKIE)?.value;
-
-  let role: string | null = null;
-  if (raw) {
-    try {
-      role = JSON.parse(decodeURIComponent(raw)).role;
-    } catch {
-      role = null;
-    }
-  }
+  const role = roleFromToken(raw);
 
   const isDelegueur = pathname.startsWith('/delegueur');
   const isCollaborateur = pathname.startsWith('/collaborateur');

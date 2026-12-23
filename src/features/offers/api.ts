@@ -61,3 +61,15 @@ export async function fetchOffer(id: string): Promise<Offer | undefined> {
   const offers = await fetchOffers();
   return offers.find((offer) => offer.id === id);
 }
+
+export async function createOffer(input: {
+  title: string;
+  city: string;
+  budget: number;
+}): Promise<Offer> {
+  const response: unknown = await api.post('/offers', input);
+  if (!isRecord(response) || !isRecord(response.data)) {
+    throw new ApiError(502, 'L’API des offres a renvoyé une réponse invalide.');
+  }
+  return toOffer(parseBackendOffer(response.data));
+}

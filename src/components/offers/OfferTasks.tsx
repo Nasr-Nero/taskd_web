@@ -1,23 +1,32 @@
 'use client';
 
+import { useQuery } from '@tanstack/react-query';
 import { Briefcase, Bookmark, Clock, MessageSquare } from 'lucide-react';
 import { useState } from 'react';
 import { ApplicantCard } from '@/components/applicants/ApplicantCard';
 import { Tabs } from '@/components/ui/Tabs';
 import { Tag } from '@/components/ui/Tag';
 import { useApplicants } from '@/features/applicants/hooks';
+import { fetchOfferTasks } from '@/features/tasks/api';
+import { getApiErrorMessage } from '@/lib/api-client';
 import { ROUTES } from '@/lib/constants';
 import { formatBudget, formatDate } from '@/lib/utils';
 import type { Offer } from '@/types';
 
 /** Onglets des tâches d'une offre + postulants de la tâche active. */
 export function OfferTasks({ offer }: { offer: Offer }) {
-  const tasks = offer.tasks ?? [];
-  const [taskId, setTaskId] = useState(tasks[0]?.id);
-  const task = tasks.find((t) => t.id === taskId);
-  const { data: applicants = [] } = useApplicants(taskId ?? '', Boolean(taskId));
+  const { data: tasks = [], isLoading, error } = useQuery({
+    queryKey: ['offer-tasks', offer.id],
+    queryFn: () => fetchOfferTasks(offer.id),
+  });
+  const [taskId, setTaskId] = useState<string | undefined>(undefined);
+  const activeTaskId = taskId ?? tasks[0]?.id;
+  const task = tasks.find((t) => t.id === activeTaskId);
+  const { data: applicants = [] } = useApplicants(activeTaskId ?? '', Boolean(activeTaskId));
 
-  if (!task) return <p className="text-muted">Les détails des tâches ne sont pas fournis par l’API des offres.</p>;
+  if (isLoading) return <p className="text-muted">Chargement des tâches…</p>;
+  if (error) return <p role="alert" className="rounded-lg bg-danger/10 p-4 text-danger">{getApiErrorMessage(error)}</p>;
+  if (!task) return <p className="text-muted">Aucune tâche n’a encore été ajoutée à cette offre.</p>;
 
   return (
     <div>
