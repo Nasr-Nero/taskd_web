@@ -7,6 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatBudget(b: Budget) {
+  if (b.min === b.max) return `${b.currency} ${b.min}`;
   return `${b.currency} ${b.min} - ${b.max}`;
 }
 

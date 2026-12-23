@@ -12,17 +12,18 @@ import type { Offer } from '@/types';
 
 /** Onglets des tâches d'une offre + postulants de la tâche active. */
 export function OfferTasks({ offer }: { offer: Offer }) {
-  const [taskId, setTaskId] = useState(offer.tasks[0]?.id);
-  const task = offer.tasks.find((t) => t.id === taskId);
-  const { data: applicants = [] } = useApplicants(taskId ?? '');
+  const tasks = offer.tasks ?? [];
+  const [taskId, setTaskId] = useState(tasks[0]?.id);
+  const task = tasks.find((t) => t.id === taskId);
+  const { data: applicants = [] } = useApplicants(taskId ?? '', Boolean(taskId));
 
-  if (!task) return <p className="text-muted">Aucune tâche pour cette offre. Ajoutez-en une pour recevoir des candidatures.</p>;
+  if (!task) return <p className="text-muted">Les détails des tâches ne sont pas fournis par l’API des offres.</p>;
 
   return (
     <div>
       <Tabs
         value={task.id} onChange={setTaskId}
-        items={offer.tasks.map((t) => ({ id: t.id, label: t.title, icon: <Briefcase className="h-5 w-5" /> }))}
+        items={tasks.map((t) => ({ id: t.id, label: t.title, icon: <Briefcase className="h-5 w-5" /> }))}
       />
 
       <article className="mt-6 rounded-2xl border border-primary bg-[#F9FCFF] p-8">

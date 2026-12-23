@@ -43,13 +43,15 @@ export interface Task {
 export interface Offer {
   id: string;
   title: string;
-  description: string;
-  image: string;
+  description?: string;
+  image?: string;
   budget: Budget;
-  deadline: string;
-  skills: string[];
-  delegator: string;
-  tasks: Task[];
+  deadline?: string;
+  skills?: string[];
+  delegator?: string;
+  city?: string;
+  status?: 'OPEN' | 'IN_PROGRESS' | 'COMPLETED';
+  tasks?: Task[];
 }
 
 export interface Review {

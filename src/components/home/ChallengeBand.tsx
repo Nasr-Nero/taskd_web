@@ -1,5 +1,4 @@
 import { Button } from '@/components/ui/Button';
-import { ROUTES } from '@/lib/constants';
 
 export function ChallengeBand() {
   return (

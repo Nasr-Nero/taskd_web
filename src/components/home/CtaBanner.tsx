@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/Button';
-import { ROUTES } from '@/lib/constants';
 
 export function CtaBanner() {
   return (

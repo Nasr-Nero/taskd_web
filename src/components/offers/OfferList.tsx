@@ -3,33 +3,42 @@
 import { useState } from 'react';
 import { OfferCard } from './OfferCard';
 import { OfferSearch } from './OfferSearch';
-import { SkillFilterBar } from './SkillFilterBar';
 import { useOffers } from '@/features/offers/hooks';
 import { useDebounce } from '@/hooks/useDebounce';
+import { getApiErrorMessage } from '@/lib/api-client';
 
-const FILTER_SKILLS = ['Web Design', 'Java', 'Marketing', 'DevOps', 'Developpement mobile', 'Intelligence artificielle', 'Datascience'];
 const PAGE = 4;
 
 type Props = { variant: 'owner' | 'browse'; withFilters?: boolean };
 
 export function OfferList({ variant, withFilters }: Props) {
   const [query, setQuery] = useState('');
-  const [skill, setSkill] = useState<string>();
   const [visible, setVisible] = useState(PAGE);
-  const { data = [], isLoading } = useOffers(useDebounce(query), skill);
+  const { data = [], isLoading, error } = useOffers(useDebounce(query));
+  const visibleOffers = variant === 'browse' ? data.filter((offer) => offer.status === 'OPEN') : data;
 
   return (
     <section>
+      {variant === 'owner' && (
+        <p className="mb-4 text-sm text-muted" role="note">
+          L’API actuelle ne permet pas de filtrer les offres par compte.
+        </p>
+      )}
       <OfferSearch value={query} onChange={setQuery} />
-      {withFilters && <div className="mt-8"><SkillFilterBar skills={FILTER_SKILLS} value={skill} onChange={setSkill} /></div>}
+      {withFilters && (
+        <p className="mt-8 text-sm text-muted" role="note">
+          Le filtre par compétence sera disponible lorsque l’API fournira ces informations.
+        </p>
+      )}
 
       <div className="mt-10 space-y-5">
         {isLoading && <p className="text-muted">Chargement des offres…</p>}
-        {!isLoading && data.length === 0 && <p className="text-muted">Aucune offre ne correspond à votre recherche.</p>}
-        {data.slice(0, visible).map((o) => <OfferCard key={o.id} offer={o} variant={variant} />)}
+        {error && <p role="alert" className="rounded-lg bg-danger/10 p-4 text-danger">{getApiErrorMessage(error)}</p>}
+        {!isLoading && !error && visibleOffers.length === 0 && <p className="text-muted">Aucune offre ne correspond à votre recherche.</p>}
+        {!error && visibleOffers.slice(0, visible).map((o) => <OfferCard key={o.id} offer={o} variant={variant} />)}
       </div>
 
-      {visible < data.length && (
+      {visible < visibleOffers.length && (
         <button onClick={() => setVisible((v) => v + PAGE)} className="mx-auto mt-6 block font-display text-lg font-bold underline">
           Voir plus…
         </button>

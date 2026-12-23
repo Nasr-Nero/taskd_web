@@ -46,6 +46,6 @@ export const useTaskForm = create<TaskFormState>()(
         set((s) => ({ skills: s.skills.includes(skill) ? s.skills.filter((x) => x !== skill) : [...s.skills, skill] })),
       reset: () => set(initial),
     }),
-    { name: 'taskd-task-form', partialize: (s) => ({ ...s, attachments: s.attachments.map(({ previewUrl, ...a }) => a) }) },
+    { name: 'taskd-task-form', partialize: (s) => ({ ...s, attachments: s.attachments.map(({ previewUrl: _previewUrl, ...a }) => a) }) },
   ),
 );

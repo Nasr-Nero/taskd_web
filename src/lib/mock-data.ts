@@ -49,7 +49,7 @@ const mk = (id: string, name: string, score: number): Applicant => ({
   id,
   name,
   title: 'Expert en cybersécurité',
-  avatar: `/images/avatars/${id}.jpg`,
+  avatar: '/images/illustrations/woman.png',
   email: 'jimhessanon@gmail.com',
   phone: '+229 61000000',
   rating: 4.0,

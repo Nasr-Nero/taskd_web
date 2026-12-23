@@ -17,7 +17,7 @@ export function ReviewList({ reviews, title, total, average }: Props) {
       <ul className="mt-5 max-h-[560px] space-y-6 overflow-y-auto pr-3">
         {reviews.map((r) => (
           <li key={r.id} className="flex gap-4">
-            <Image src={r.avatar ?? '/images/avatars/default.png'} alt="" width={46} height={46} className="h-[46px] w-[46px] rounded-full bg-line object-cover" />
+            <Image src={r.avatar ?? '/images/illustrations/woman.png'} alt="" width={46} height={46} className="h-[46px] w-[46px] rounded-full bg-line object-cover" />
             <div>
               <p className="font-display font-bold text-black">{r.author} <span className="ml-1 border-l border-ink pl-2 font-sans text-sm font-normal">{r.authorRole}</span></p>
               <div className="mt-1 flex items-center gap-3"><Rating value={r.rating} /><span className="text-[11px] text-muted">{r.date}</span></div>
